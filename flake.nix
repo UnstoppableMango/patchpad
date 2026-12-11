@@ -1,10 +1,10 @@
 {
   nixConfig = {
     extra-substituters = [
-      "https://mangopkgs.cachix.org"
+      "https://unstoppablemango.cachix.org"
     ];
     extra-trusted-public-keys = [
-      "mangopkgs.cachix.org-1:uJ5FgSbOg1uiXLcL0gBh1lO+y3KVuthy6UeOFYR1fLk="
+      "unstoppablemango.cachix.org-1:m7uEI6X1Ov8DyFWJQX4WsRFRWFuzRW5c/Xms8ZaP74U="
     ];
   };
 
@@ -30,6 +30,14 @@
     };
 
     nix2container.follows = "mangopkgs/nix2container";
+
+    mangonix = {
+      url = "github:UnstoppableMango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.systems.follows = "systems";
+    };
   };
 
   outputs =
@@ -38,6 +46,7 @@
       systems = import inputs.systems;
 
       imports = with inputs; [
+        mangonix.flakeModules.ci
         systems.flakeModule
         treefmt-nix.flakeModule
       ];
